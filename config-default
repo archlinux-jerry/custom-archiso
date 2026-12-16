@@ -43,4 +43,6 @@ EOF
     cat << EOF > packages.x86_64.remove
 EOF
 
+    sed -i 's/^ParallelDownloads.*/ParallelDownloads = 1/' pacman.conf
+    sed -i '/^ParallelDownloads/a DisableDownloadTimeout' pacman.conf
 }

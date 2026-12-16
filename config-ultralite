@@ -156,4 +156,6 @@ ghostty-terminfo
 kmscon-terminfo
 EOF
 
+    sed -i 's/^ParallelDownloads.*/ParallelDownloads = 1/' pacman.conf
+    sed -i '/^ParallelDownloads/a DisableDownloadTimeout' pacman.conf
 }
