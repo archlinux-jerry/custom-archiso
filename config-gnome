@@ -12,9 +12,6 @@ pre_build() {
     sed -i 's/beep on/beep off/g' efiboot/loader/loader.conf
     # add archiso_pxe_dns to mkinitcpio.conf
     sed -i 's/archiso_pxe_common/archiso_pxe_dns archiso_pxe_common/g' airootfs/etc/mkinitcpio.conf.d/archiso.conf
-    # add ntfs-3g to mkinitcpio.conf
-    echo >> airootfs/etc/mkinitcpio.conf.d/archiso.conf
-    echo 'BINARIES+=(mount.ntfs)' >> airootfs/etc/mkinitcpio.conf.d/archiso.conf
     # add rndis_host to mkinitcpio.conf
     echo 'MODULES+=(rndis_host)' >> airootfs/etc/mkinitcpio.conf.d/archiso.conf
     # add kernel cmdline
@@ -58,7 +55,7 @@ TimedLoginDelay=1
 EOF
 
     # pkglist check
-    compatver=v84
+    compatver=v92
     compatlink="https://gitlab.archlinux.org/archlinux/archiso/-/blob/${compatver}/configs/releng/packages.x86_64"
     compatraw="https://gitlab.archlinux.org/archlinux/archiso/-/raw/${compatver}/configs/releng/packages.x86_64"
     curl -L -o packages.x86_64.compat "$compatraw"
@@ -148,7 +145,6 @@ yelp
 EOF
     cat << EOF > packages.x86_64.remove
 virtualbox-guest-utils-nox
-broadcom-wl
 EOF
 
 }
